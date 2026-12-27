@@ -48,6 +48,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -295,6 +296,7 @@ a {
     gap: 12px;
     box-shadow: var(--shadow-md);
     border: 1px solid var(--border-color);
+    z-index: 5;
 }
 
 html[dir="ltr"] .floating-card {
@@ -311,6 +313,7 @@ html[dir="ltr"] .floating-card {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .floating-card h4 {
@@ -370,14 +373,12 @@ html[dir="ltr"] .floating-card {
 }
 
 /* ================= QUICK BOOKING BAR ================= */
-/* ================= QUICK BOOKING BAR ================= */
 .quick-booking {
     margin-top: -45px;
     position: relative;
     z-index: 10;
-    scroll-margin-top: 110px; /* يترك مسافة أسفل الشريط العلوي عند الضغط على احجز موعدك */
+    scroll-margin-top: 110px;
 }
-
 
 .booking-box {
     background: var(--bg-card);
@@ -409,6 +410,7 @@ html[dir="ltr"] .floating-card {
 
 .form-group input,
 .form-group select {
+    width: 100%;
     padding: 11px 14px;
     border: 1px solid var(--border-color);
     border-radius: 10px;
@@ -420,6 +422,17 @@ html[dir="ltr"] .floating-card {
     transition: border-color 0.3s, background-color 0.3s;
 }
 
+/* إصلاح انعكاس حروف التاريخ في الموبايل */
+input[type="date"] {
+    direction: ltr;
+    text-align: right;
+    min-height: 46px;
+}
+
+html[dir="ltr"] input[type="date"] {
+    text-align: left;
+}
+
 .form-group input:focus,
 .form-group select:focus {
     border-color: var(--primary);
@@ -429,6 +442,7 @@ html[dir="ltr"] .floating-card {
     height: 46px;
     border-radius: 10px;
     padding: 0 22px;
+    width: 100%;
 }
 
 /* ================= SECTION HEADERS ================= */
@@ -441,7 +455,7 @@ html[dir="ltr"] .floating-card {
 .section-tag {
     color: var(--accent);
     font-weight: 800;
-    font-size: 0px;
+    font-size: 0.95rem;
     display: block;
     margin-bottom: 8px;
 }
@@ -563,7 +577,6 @@ html[dir="ltr"] .floating-card {
 }
 
 /* ================= BEFORE & AFTER SLIDER ================= */
-/* ================= BEFORE & AFTER SLIDER ================= */
 .ba-wrapper {
     max-width: 750px;
     margin: 0 auto;
@@ -593,7 +606,6 @@ html[dir="ltr"] .floating-card {
     pointer-events: none;
 }
 
-/* قص النصف الأيمن من صورة "قبل" ليظهر النصف الأيسر افتراضياً عند 50% */
 .ba-before-img {
     clip-path: inset(0 50% 0 0);
     -webkit-clip-path: inset(0 50% 0 0);
@@ -700,6 +712,69 @@ html[dir="ltr"] .floating-card {
     color: var(--text-muted);
 }
 
+/* ================= LOCATION & MAP SECTION ================= */
+.map-wrapper {
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.map-image-link {
+    display: block;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.map-static-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.35s ease;
+}
+
+.map-image-link:hover .map-static-img {
+    transform: scale(1.03);
+}
+
+[data-theme="dark"] .map-static-img {
+    filter: brightness(0.85) contrast(1.05);
+}
+
+.map-action-bar {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+}
+
+.map-info {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+}
+
+.map-info strong {
+    color: var(--primary-dark);
+    font-size: 1.15rem;
+}
+
+.map-info span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.map-cta-btn {
+    flex-shrink: 0;
+}
+
 /* ================= FOOTER ================= */
 .footer {
     background: #092E2B;
@@ -761,10 +836,10 @@ html[dir="ltr"] .floating-card {
 /* ================= FLOATING WHATSAPP ================= */
 .whatsapp-float {
     position: fixed;
-    bottom: 24px;
-    left: 24px;
-    width: 56px;
-    height: 56px;
+    bottom: 20px;
+    left: 20px;
+    width: 52px;
+    height: 52px;
     background: #25D366;
     color: #fff;
     border-radius: 50%;
@@ -778,89 +853,12 @@ html[dir="ltr"] .floating-card {
 
 html[dir="ltr"] .whatsapp-float {
     left: auto;
-    right: 24px;
+    right: 20px;
 }
 
 .whatsapp-float:hover {
     transform: scale(1.1);
 }
-
-/* ================= LOCATION & MAP SECTION ================= */
-/* ================= LOCATION & MAP SECTION ================= */
-.map-wrapper {
-    background: var(--bg-card);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border-color);
-}
-
-.map-image-link {
-    display: block;
-    width: 100%;
-    height: 360px;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-.map-static-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease, filter 0.35s ease;
-}
-
-.map-image-link:hover .map-static-img {
-    transform: scale(1.03);
-}
-
-/* تكييف ألوان صورة الخريطة في الوضع الليلي */
-[data-theme="dark"] .map-static-img {
-    filter: brightness(0.85) contrast(1.05);
-}
-
-.map-action-bar {
-    padding: 20px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: var(--bg-card);
-    border-top: 1px solid var(--border-color);
-}
-
-.map-info {
-    display: flex;
-    flex-direction: column;
-    text-align: start;
-}
-
-.map-info strong {
-    color: var(--primary-dark);
-    font-size: 1.15rem;
-}
-
-.map-info span {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-}
-
-.map-cta-btn {
-    flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-    .map-action-bar {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-    }
-    .map-info {
-        text-align: center;
-    }
-}
-
 
 /* ================= RESPONSIVE MEDIA QUERIES ================= */
 @media (max-width: 992px) {
@@ -881,6 +879,64 @@ html[dir="ltr"] .whatsapp-float {
 }
 
 @media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+
+    /* ضبط الشريط العلوي في الموبايل ومنع تكدس العناصر */
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .nav-container {
+        gap: 6px;
+    }
+
+    .logo {
+        gap: 8px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .brand-name {
+        font-size: 0.92rem;
+        white-space: nowrap;
+    }
+
+    .brand-sub {
+        font-size: 0.7rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .icon-toggle-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .lang-btn {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+    }
+
+    .nav-actions .btn-accent {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+    }
+
     .nav-links {
         display: none;
         position: absolute;
@@ -902,8 +958,49 @@ html[dir="ltr"] .whatsapp-float {
         display: block;
     }
 
+    /* ضبط قسم الهيرو وبطاقة التعقيم العائمة أسفل الصورة */
+    .hero {
+        padding: 35px 0 70px;
+    }
+
+    .hero-container {
+        gap: 28px;
+    }
+
+    .floating-card {
+        top: auto;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+
+    html[dir="ltr"] .floating-card {
+        left: 12px;
+        right: 12px;
+    }
+
+    .floating-card h4 {
+        font-size: 0.85rem;
+    }
+
+    .floating-card p {
+        font-size: 0.75rem;
+    }
+
     .hero-title {
-        font-size: 2rem;
+        font-size: 1.75rem;
+    }
+
+    /* ضبط نموذج الحجز ليظهر متناسقاً في عمود واحد */
+    .quick-booking {
+        margin-top: -30px;
+    }
+
+    .booking-box {
+        padding: 20px 16px;
+        border-radius: 16px;
     }
 
     .booking-form,
@@ -914,6 +1011,26 @@ html[dir="ltr"] .whatsapp-float {
     }
 
     .ba-container {
-        height: 280px;
+        height: 260px;
+    }
+
+    .map-image-link {
+        height: 240px;
+    }
+
+    .map-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .map-info {
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-actions .btn-accent {
+        display: none;
     }
 }
