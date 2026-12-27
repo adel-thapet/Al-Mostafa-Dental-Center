@@ -193,8 +193,12 @@ if (langToggleBtn) {
             }
         });
 
-        const nameInput = document.getElementById('patientName');
-        if (nameInput) nameInput.placeholder = currentLang === 'ar' ? 'أدخل اسمك' : 'Enter your name';
+            const nameInput = document.getElementById('patientName');
+            if (nameInput) nameInput.placeholder = currentLang === 'ar' ? 'أدخل اسمك' : 'Enter your name';
+
+            const dateInput = document.getElementById('bookingDate');
+            if (dateInput) dateInput.placeholder = currentLang === 'ar' ? 'اختر تاريخ الحجز' : 'Select booking date';
+
     });
 }
 
